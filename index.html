@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDEAL CONFORT SYSTEM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f6;font-family:Arial,sans-serif;color:#202b3c}
+header{background:#102b49;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0;color:#d4e4f5}
+main{max-width:760px;margin:auto;padding:15px}
+section{background:white;padding:18px;margin:14px 0;border-radius:12px;box-shadow:0 2px 8px #0000000c}
+h2{font-size:18px;color:#164b78;border-bottom:1px solid #ddd;padding-bottom:10px}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd3dc;border-radius:7px;font-size:15px;background:white}
+textarea{min-height:75px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:8px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.save{background:#176a49;color:white}
+.pdf{background:#164b78;color:white}
+.clear{background:#e8edf2;color:#333}
+#photosPreview img{width:100px;height:100px;object-fit:cover;margin:5px;border-radius:8px}
+footer{text-align:center;padding:20px;color:#667}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media print{
+body{background:white}
+header{background:white;color:#102b49;border-bottom:2px solid #102b49}
+header p{color:#333}
+main{max-width:100%;padding:0}
+section{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+.actions,.no-print{display:none!important}
+input,select,textarea{border:0;border-bottom:1px solid #ddd;padding:5px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>IDEAL CONFORT SYSTEM</h1>
+<p>FICHE DE VISITE TECHNIQUE – POMPE À CHALEUR AIR/EAU</p>
+<p>Installation et rénovation énergétique – RGE QualiPAC</p>
+</header>
+
+<main>
+<form id="visitForm">
+
+<section>
+<h2>1. Informations client</h2>
+<label>Nom et prénom du client</label>
+<input name="client" required>
+<div class="grid">
+<div><label>Téléphone</label><input name="telephone" type="tel"></div>
+<div><label>Email</label><input name="email" type="email"></div>
+</div>
+<label>Adresse du chantier</label>
+<input name="adresse">
+<div class="grid">
+<div><label>Code postal</label><input name="codepostal"></div>
+<div><label>Ville</label><input name="ville"></div>
+</div>
+<label>Date de visite</label>
+<input name="date" type="date">
+</section>
+
+<section>
+<h2>2. Informations logement</h2>
+<div class="grid">
+<div><label>Surface habitable (m²)</label><input name="surface" type="number"></div>
+<div><label>Année de construction</label><input name="annee"></div>
+</div>
+<label>Type de logement</label>
+<select name="logement">
+<option>Maison individuelle</option>
+<option>Appartement</option>
+<option>Autre</option>
+</select>
+<label>Nombre de niveaux</label>
+<input name="niveaux">
+<label>Isolation du logement</label>
+<select name="isolation">
+<option>Bonne</option>
+<option>Moyenne</option>
+<option>Faible</option>
+<option>Non connue</option>
+</select>
+<label>Type de fenêtres</label>
+<select name="fenetres">
+<option>Double vitrage</option>
+<option>Triple vitrage</option>
+<option>Simple vitrage</option>
+<option>Autre / inconnu</option>
+</select>
+<label>Classe DPE</label>
+<select name="dpe">
+<option>Non connue</option>
+<option>A</option><option>B</option><option>C</option>
+<option>D</option><option>E</option><option>F</option><option>G</option>
+</select>
+</section>
+
+<section>
+<h2>3. Chauffage existant</h2>
+<label>Énergie actuelle</label>
+<select name="energie">
+<option>Fioul</option>
+<option>Gaz</option>
+<option>Électricité</option>
+<option>Bois</option>
+<option>Propane</option>
+<option>Autre</option>
+</select>
+<label>Type d'émetteurs</label>
+<select name="emetteurs">
+<option>Radiateurs acier</option>
+<option>Radiateurs fonte</option>
+<option>Plancher chauffant</option>
+<option>Radiateurs basse température</option>
+<option>Mixte</option>
+<option>Autre</option>
+</select>
+<label>Température de départ chauffage (°C)</label>
+<input name="depart" type="number">
+<label>Température de retour chauffage (°C)</label>
+<input name="retour" type="number">
+<label>Chaudière ou installation existante</label>
+<textarea name="installation"></textarea>
+</section>
+
+<section>
+<h2>4. Étude technique PAC air/eau</h2>
+<label>Type de projet</label>
+<select name="projet">
+<option>Remplacement chaudière</option>
+<option>Remplacement PAC</option>
+<option>Installation neuve</option>
+</select>
+<label>Emplacement unité extérieure</label>
+<textarea name="exterieur"></textarea>
+<label>Emplacement unité intérieure</label>
+<textarea name="interieur"></textarea>
+<label>Évacuation des condensats</label>
+<select name="condensats">
+<option>À prévoir</option>
+<option>Existante</option>
+<option>Non nécessaire</option>
+</select>
+<label>Alimentation électrique</label>
+<select name="electrique">
+<option>Monophasé</option>
+<option>Triphasé</option>
+<option>À vérifier</option>
+</select>
+<label>Distance estimée entre unités (m)</label>
+<input name="distance" type="number">
+<label>Production eau chaude sanitaire</label>
+<select name="ecs">
+<option>Ballon intégré</option>
+<option>Ballon séparé</option>
+<option>Conservation existant</option>
+<option>Sans ECS</option>
+</select>
+<label>Puissance PAC envisagée (kW)</label>
+<input name="puissance" type="number" step="0.1">
+<label>Marque / modèle envisagé</label>
+<input name="modele">
+<label>Observations techniques</label>
+<textarea name="observations"></textarea>
+</section>
+
+<section>
+<h2>5. Photos du chantier</h2>
+<label class="no-print">Ajouter des photos</label>
+<input class="no-print" type="file" id="photos" accept="image/*" multiple>
+<div id="photosPreview"></div>
+</section>
+
+<section>
+<h2>6. Conclusion de la visite</h2>
+<label>Travaux à prévoir</label>
+<textarea name="travaux"></textarea>
+<label>Points de vigilance</label>
+<textarea name="vigilance"></textarea>
+<label>Conclusion du technicien</label>
+<textarea name="conclusion"></textarea>
+<label>Statut de la visite</label>
+<select name="statut">
+<option>Visite réalisée – Étude à finaliser</option>
+<option>Projet techniquement envisageable</option>
+<option>Informations complémentaires nécessaires</option>
+<option>Projet à approfondir</option>
+</select>
+</section>
+
+<div class="actions">
+<button type="button" class="save" onclick="saveData()">💾 Enregistrer</button>
+<button type="button" class="pdf" onclick="window.print()">📄 Générer PDF</button>
+<button type="button" class="clear" onclick="clearData()">Nouvelle visite</button>
+</div>
+</form>
+<footer>IDEAL CONFORT SYSTEM – Fiche de visite technique PAC air/eau</footer>
+</main>
+
+<script>
+const form=document.getElementById('visitForm');
+
+function saveData(){
+const data={};
+new FormData(form).forEach((v,k)=>data[k]=v);
+localStorage.setItem('idealConfortVisit',JSON.stringify(data));
+alert('Visite enregistrée sur ce téléphone.');
+}
+
+function loadData(){
+const data=JSON.parse(localStorage.getItem('idealConfortVisit')||'{}');
+Object.keys(data).forEach(k=>{
+if(form.elements[k]) form.elements[k].value=data[k];
+});
+}
+function clearData(){
+if(confirm('Effacer les informations de cette visite ?')){
+form.reset();
+localStorage.removeItem('idealConfortVisit');
+document.getElementById('photosPreview').innerHTML='';
+}
+}
+document.getElementById('photos').addEventListener('change',function(){
+const preview=document.getElementById('photosPreview');
+preview.innerHTML='';
+Array.from(this.files).forEach(file=>{
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+preview.appendChild(img);
+});
+});
+loadData();
+</script>
+</body>
+</html>
